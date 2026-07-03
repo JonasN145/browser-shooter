@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINI CACA</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #D4B832, #C9A820, #BFA015);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+            color: #4A3520;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            color: #3E2010;
+            text-shadow: 0 0 20px rgba(139, 94, 60, 0.5);
+        }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            width: 900px;
+            margin-bottom: 10px;
+            gap: 20px;
+        }
+
+        .player-hud {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .player-hud.p2 { flex-direction: row-reverse; text-align: right; }
+
+        .player-name {
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .p1-color { color: #8B5E3C; }
+        .p2-color { color: #3E2010; }
+
+        .health-bar-bg {
+            flex: 1;
+            height: 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .health-bar {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 0.3s ease;
+        }
+
+        .p1-bar { background: linear-gradient(90deg, #8B5E3C, #A0724F); }
+        .p2-bar { background: linear-gradient(90deg, #6B4226, #8B6B4A); }
+
+        .score {
+            font-size: 1.4rem;
+            font-weight: 800;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        canvas {
+            border-radius: 16px;
+            box-shadow: 0 0 60px rgba(100, 80, 0, 0.4), 0 0 120px rgba(139, 94, 60, 0.2);
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            gap: 60px;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: rgba(62, 32, 16, 0.6);
+        }
+
+        .controls div { text-align: center; }
+        .controls kbd {
+            background: rgba(255,255,255,0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(180, 150, 30, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+        }
+
+        #overlay.hidden { display: none; }
+
+        #overlay h2 {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            color: #3E2010;
+            text-shadow: 0 0 30px rgba(139, 94, 60, 0.6);
+        }
+
+        #overlay p {
+            font-size: 1.1rem;
+            color: rgba(62, 32, 16, 0.7);
+            margin-bottom: 30px;
+        }
+
+        #overlay button {
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #6B4226, #8B5E3C);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(107, 66, 38, 0.4);
+            transition: transform 0.2s;
+        }
+
+        #overlay button:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <h1>MINI CACA</h1>
+
+    <div class="hud">
+        <div class="player-hud">
+            <span class="player-name p1-color">Caca 1</span>
+            <div class="health-bar-bg"><div class="health-bar p1-bar" id="hp1" style="width:100%"></div></div>
+            <span class="score p1-color" id="score1">0</span>
+        </div>
+        <div class="player-hud p2">
+            <span class="player-name p2-color">Caca 2</span>
+            <div class="health-bar-bg"><div class="health-bar p2-bar" id="hp2" style="width:100%"></div></div>
+            <span class="score p2-color" id="score2">0</span>
+        </div>
+    </div>
+
+    <canvas id="game" width="900" height="520"></canvas>
+
+    <div class="controls">
+        <div>
+            <strong class="p1-color">Caca 1</strong><br>
+            <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> Bouger &nbsp; <kbd>Espace</kbd> Tirer
+        </div>
+        <div>
+            <strong class="p2-color">Caca 2</strong><br>
+            <kbd>&uarr;</kbd><kbd>&larr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> Bouger &nbsp; <kbd>Entree</kbd> Tirer
+        </div>
+    </div>
+
+    <div id="overlay">
+        <h2 id="overlayTitle">MINI CACA</h2>
+        <p id="overlayText">Appuie sur Jouer pour commencer !</p>
+        <button id="overlayBtn" onclick="startGame()">Jouer</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
